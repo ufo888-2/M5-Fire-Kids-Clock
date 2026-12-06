@@ -28,7 +28,7 @@ static void help() {
   Serial.println(F(
       "Commands:\n"
       "  status                 time, Wi-Fi, battery, memory\n"
-      "  settime YYYY-MM-DD H:MM AM|PM   set clock (IST)\n"
+      "  settime YYYY-MM-DD H:MM AM|PM   set clock (local time)\n"
       "  sync                   NTP sync now\n"
       "  wifi on|off            enable / disable Wi-Fi\n"
       "  wifi SSID PASSWORD     save main network (no spaces in SSID)\n"

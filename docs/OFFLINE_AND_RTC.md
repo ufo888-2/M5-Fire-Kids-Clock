@@ -36,6 +36,6 @@ build_flags = ${env.build_flags} -DKC_EXTERNAL_RTC=1
 
 Behaviour when enabled: at boot, if the system time is not valid, it is restored from the
 RTC (if the RTC's oscillator-stopped flag is clear). After each NTP sync or manual set,
-and every 6 h, the RTC is updated. The RTC stores IST wall-clock time.
+and every 6 h, the RTC is updated. The RTC stores local wall-clock time.
 
 This driver is **not tested on hardware** (no RTC unit was attached during development).

@@ -8,9 +8,14 @@
 #define KC_FW_VERSION   "1.1.0"
 
 // ---- Time --------------------------------------------------------------------
-// POSIX TZ for India: IST, UTC+05:30, no daylight saving.
-// (POSIX sign is inverted: "IST-5:30" means local = UTC + 5:30.)
-#define KC_TZ_POSIX     "IST-8:00"
+// Local time zone: China Standard Time, UTC+08:00, no daylight saving.
+// (POSIX sign is inverted: "CST-8:00" means local = UTC + 8:00.)
+// KC_TZ_OFFSET_MIN MUST match the offset in KC_TZ_POSIX. The alarm/routine engine
+// converts epoch minutes with KC_TZ_OFFSET_MIN while the UI uses KC_TZ_POSIX via
+// localtime(); if the two disagree, clocks display one time but alarms fire at
+// another.
+#define KC_TZ_POSIX       "CST-8:00"
+constexpr int KC_TZ_OFFSET_MIN = 480;  // minutes east of UTC
 #define KC_NTP_PRIMARY  "pool.ntp.org"
 #define KC_NTP_SECOND   "time.google.com"
 // Periodic SNTP re-sync while Wi-Fi is up.

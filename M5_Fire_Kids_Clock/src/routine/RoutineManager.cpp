@@ -66,7 +66,7 @@ void RoutineManager::saveState() { Storage.saveBlob("rstate", kStateVersion, &st
 void RoutineManager::loop(bool allowReminders) {
   if (!Clock.isValid()) return;
   const time_t now = time(nullptr);
-  const int32_t day = tl::routineDay(now, tl::IST_OFFSET_MIN, AppCfg.get().routineResetHour);
+  const int32_t day = tl::routineDay(now, KC_TZ_OFFSET_MIN, AppCfg.get().routineResetHour);
   // A clock corrected backwards by up to a day (NTP after a wrong manual set)
   // must not wipe today's ticks; any other change of day is a new day.
   if (day == st_.day - 1 && st_.day != 0) {

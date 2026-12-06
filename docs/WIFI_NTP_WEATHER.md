@@ -34,7 +34,7 @@ is saved.
 
 | Item | Value |
 |---|---|
-| Time zone | Asia/Kolkata, POSIX `IST-5:30` (UTC+05:30, no DST) |
+| Time zone | China Standard Time, POSIX `CST-8:00` (UTC+08:00, no DST) |
 | Servers | `pool.ntp.org` (primary), `time.google.com` (secondary) |
 | When | every time Wi-Fi connects, then every 3 h, plus *Settings > Sync time now* |
 | Validity | anything before 2025 is "not set" |

@@ -41,7 +41,7 @@ bool begin() {
 #endif
 }
 
-// The RTC stores IST wall-clock time (what a human would set on it).
+// The RTC stores local wall-clock time (what a human would set on it).
 bool read(time_t& utcEpoch) {
   if (!s_present) return false;
   uint8_t r[7];
@@ -62,13 +62,13 @@ bool read(time_t& utcEpoch) {
 #endif
   if (year < KC_MIN_VALID_YEAR || mon < 1 || mon > 12 || day < 1 || day > 31 || hour > 23 || min > 59 || sec > 59) return false;
   utcEpoch = static_cast<time_t>(tl::daysFromCivil(year, mon, day)) * 86400 + hour * 3600 + min * 60 + sec -
-             tl::IST_OFFSET_MIN * 60;
+             KC_TZ_OFFSET_MIN * 60;
   return true;
 }
 
 bool write(time_t utcEpoch) {
   if (!s_present) return false;
-  const int64_t local = static_cast<int64_t>(utcEpoch) + tl::IST_OFFSET_MIN * 60;
+  const int64_t local = static_cast<int64_t>(utcEpoch) + KC_TZ_OFFSET_MIN * 60;
   const auto p = tl::localFromEpochMinute(local / 60, 0);
   // civil from days (inverse of daysFromCivil)
   int32_t z = p.dayNumber + 719468;

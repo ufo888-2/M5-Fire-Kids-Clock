@@ -19,7 +19,8 @@ School Wake Up 6:30 AM (Mon-Fri), Homework Time 5:00 PM, Bedtime 9:00 PM.
 ## Engine (`AlarmManager`)
 
 - Runs every loop pass from the ESP32 system clock - **no Wi-Fi needed**.
-- Works on whole minutes since 1970 (`epoch / 60`) and converts with the fixed IST offset,
+- Works on whole minutes since 1970 (`epoch / 60`) and converts with the fixed local
+  offset (`KC_TZ_OFFSET_MIN`, which must match `KC_TZ_POSIX` in `config/Config.h`),
   so midnight, noon and weekday changes are exact (unit-tested on the host).
 - Each alarm remembers the minute it last fired, so it **can never ring twice in the same
   minute**, even if the clock is set backwards.

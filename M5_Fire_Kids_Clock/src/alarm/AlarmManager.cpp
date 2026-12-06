@@ -96,7 +96,7 @@ void AlarmManager::startRing(int i, bool snooze) {
 }
 
 void AlarmManager::checkMinute(int64_t m) {
-  const tl::LocalParts p = tl::localFromEpochMinute(m, tl::IST_OFFSET_MIN);
+  const tl::LocalParts p = tl::localFromEpochMinute(m, KC_TZ_OFFSET_MIN);
   for (int i = 0; i < KC_MAX_ALARMS; ++i) {
     al::AlarmConfig& a = alarms_[i];
     if (!a.enabled || firedMinute_[i] == m) continue;
@@ -211,7 +211,7 @@ void AlarmManager::test(int i) {
 bool AlarmManager::next(int& index, int& minutesAway, int& hour24, int& minute, bool& isSnooze) const {
   if (!Clock.isValid()) return false;
   const time_t now = time(nullptr);
-  const tl::LocalParts p = tl::localFromEpochMinute((int64_t)now / 60, tl::IST_OFFSET_MIN);
+  const tl::LocalParts p = tl::localFromEpochMinute((int64_t)now / 60, KC_TZ_OFFSET_MIN);
   int best = -1, bestMin = INT32_MAX;
   bool bestSnooze = false;
   for (int i = 0; i < KC_MAX_ALARMS; ++i) {
@@ -227,7 +227,7 @@ bool AlarmManager::next(int& index, int& minutesAway, int& hour24, int& minute, 
   minutesAway = bestMin;
   isSnooze = bestSnooze;
   if (bestSnooze) {
-    const tl::LocalParts q = tl::localFromEpochMinute((int64_t)snoozeUntil_[best] / 60, tl::IST_OFFSET_MIN);
+    const tl::LocalParts q = tl::localFromEpochMinute((int64_t)snoozeUntil_[best] / 60, KC_TZ_OFFSET_MIN);
     hour24 = q.hour;
     minute = q.minute;
   } else {

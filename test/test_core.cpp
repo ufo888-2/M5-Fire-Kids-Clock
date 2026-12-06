@@ -11,9 +11,12 @@ static int g_fail = 0, g_pass = 0;
 #define CHECK(c) do { if (c) ++g_pass; else { ++g_fail; std::printf("FAIL %s:%d  %s\n", __FILE__, __LINE__, #c); } } while (0)
 #define CHECK_STR(a, b) do { if (std::strcmp((a), (b)) == 0) ++g_pass; else { ++g_fail; std::printf("FAIL %s:%d  \"%s\" != \"%s\"\n", __FILE__, __LINE__, (a), (b)); } } while (0)
 
+// The helpers take the offset as a parameter; these tests use IST (+05:30).
+static constexpr int kOffsetMin = 330;
+
 // UNIX seconds for an IST wall-clock time.
 static long long ist(int y, int mo, int d, int h, int mi) {
-  return (long long)tl::daysFromCivil(y, mo, d) * 86400LL + h * 3600LL + mi * 60LL - tl::IST_OFFSET_MIN * 60LL;
+  return (long long)tl::daysFromCivil(y, mo, d) * 86400LL + h * 3600LL + mi * 60LL - kOffsetMin * 60LL;
 }
 
 static void test12h() {
@@ -55,17 +58,17 @@ static void testDates() {
 
 static void testLocalParts() {
   // 17 Nov 2026 23:59 IST -> Tuesday 23:59
-  auto p = tl::localFromEpochMinute(ist(2026, 11, 17, 23, 59) / 60, tl::IST_OFFSET_MIN);
+  auto p = tl::localFromEpochMinute(ist(2026, 11, 17, 23, 59) / 60, kOffsetMin);
   CHECK(p.wday == 2 && p.hour == 23 && p.minute == 59);
   // one minute later: Wednesday 00:00 (weekday transition at midnight)
-  auto q = tl::localFromEpochMinute(ist(2026, 11, 17, 23, 59) / 60 + 1, tl::IST_OFFSET_MIN);
+  auto q = tl::localFromEpochMinute(ist(2026, 11, 17, 23, 59) / 60 + 1, kOffsetMin);
   CHECK(q.wday == 3 && q.hour == 0 && q.minute == 0);
   CHECK(q.dayNumber == p.dayNumber + 1);
   // UTC midnight is 05:30 IST
-  auto r = tl::localFromEpochMinute(tl::daysFromCivil(2026, 11, 17) * 1440LL, tl::IST_OFFSET_MIN);
+  auto r = tl::localFromEpochMinute(tl::daysFromCivil(2026, 11, 17) * 1440LL, kOffsetMin);
   CHECK(r.hour == 5 && r.minute == 30);
   // 18:30 UTC on the 16th is 00:00 IST on the 17th
-  auto s = tl::localFromEpochMinute(tl::daysFromCivil(2026, 11, 16) * 1440LL + 18 * 60 + 30, tl::IST_OFFSET_MIN);
+  auto s = tl::localFromEpochMinute(tl::daysFromCivil(2026, 11, 16) * 1440LL + 18 * 60 + 30, kOffsetMin);
   CHECK(s.hour == 0 && s.minute == 0 && s.wday == 2);
 }
 
@@ -85,14 +88,14 @@ static void testWindows() {
 
 static void testRoutineDay() {
   // reset hour 3 AM: 2:59 AM still belongs to the previous routine day
-  int32_t d1 = tl::routineDay(ist(2026, 11, 17, 22, 0), tl::IST_OFFSET_MIN, 3);
-  int32_t d2 = tl::routineDay(ist(2026, 11, 18, 2, 59), tl::IST_OFFSET_MIN, 3);
-  int32_t d3 = tl::routineDay(ist(2026, 11, 18, 3, 0), tl::IST_OFFSET_MIN, 3);
+  int32_t d1 = tl::routineDay(ist(2026, 11, 17, 22, 0), kOffsetMin, 3);
+  int32_t d2 = tl::routineDay(ist(2026, 11, 18, 2, 59), kOffsetMin, 3);
+  int32_t d3 = tl::routineDay(ist(2026, 11, 18, 3, 0), kOffsetMin, 3);
   CHECK(d1 == d2);
   CHECK(d3 == d1 + 1);
   // reset hour 0: midnight boundary
-  CHECK(tl::routineDay(ist(2026, 11, 17, 23, 59), tl::IST_OFFSET_MIN, 0) + 1 ==
-        tl::routineDay(ist(2026, 11, 18, 0, 0), tl::IST_OFFSET_MIN, 0));
+  CHECK(tl::routineDay(ist(2026, 11, 17, 23, 59), kOffsetMin, 0) + 1 ==
+        tl::routineDay(ist(2026, 11, 18, 0, 0), kOffsetMin, 0));
 }
 
 static al::AlarmConfig mk(int h, int m, uint8_t rep, uint8_t days = 0) {

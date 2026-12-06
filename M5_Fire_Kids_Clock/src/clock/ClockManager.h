@@ -1,6 +1,7 @@
-// Timekeeping: ESP32 system time + SNTP (pool.ntp.org / time.google.com),
-// Asia/Kolkata (IST, UTC+05:30, no DST). Works fully offline once the time is
-// set; an optional external RTC can restore time after a complete power loss.
+// Timekeeping: ESP32 system time + SNTP (pool.ntp.org / time.google.com).
+// Time zone is set by KC_TZ_POSIX (currently UTC+08:00, no DST); works fully
+// offline once the time is set; an optional external RTC can restore time after
+// a complete power loss.
 #pragma once
 #include <Arduino.h>
 #include <time.h>
@@ -34,7 +35,7 @@ class ClockManager {
   time_t nowEpoch() const { return time(nullptr); }
   LocalTime now() const;
 
-  // Manual time set from the parent menu: 24-hour values, IST.
+  // Manual time set from the parent menu: 24-hour values, local time.
   bool setManual(int year, int month, int day, int hour24, int minute);
 
   // Monotonic counter that changes whenever the clock is stepped (sync/manual).

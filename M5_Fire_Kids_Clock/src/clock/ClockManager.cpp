@@ -64,7 +64,7 @@ void ClockManager::begin() {
 
 void ClockManager::startSntp() {
   sntp_set_sync_interval(KC_NTP_RESYNC_MS);
-  // configTzTime() (re)starts SNTP and re-applies the IST TZ string.
+  // configTzTime() (re)starts SNTP and re-applies the local TZ string.
   configTzTime(KC_TZ_POSIX, KC_NTP_PRIMARY, KC_NTP_SECOND);
   sntpStarted_ = true;
   syncing_ = true;
@@ -113,7 +113,7 @@ void ClockManager::loop() {
     LocalTime t = now();
     char hm[12];
     tl::formatHM12AmPm(hm, sizeof hm, t.hour, t.minute);
-    KC_LOG("Clock: NTP sync OK -> %s %02d %s %d (IST)", hm, t.day, tl::monthShort(t.month), t.year);
+    KC_LOG("Clock: NTP sync OK -> %s %02d %s %d (local)", hm, t.day, tl::monthShort(t.month), t.year);
     if (extrtc::present() && extrtc::write(lastSync_)) KC_LOG("Clock: %s updated", extrtc::name());
   }
   if (syncing_ && ms - lastSyncMs_ > 30000) {
@@ -154,7 +154,7 @@ bool ClockManager::setManual(int year, int month, int day, int hour24, int minut
     return false;
   }
   const time_t t = static_cast<time_t>(tl::daysFromCivil(year, month, day)) * 86400 + hour24 * 3600 + minute * 60 -
-                   tl::IST_OFFSET_MIN * 60;
+                   KC_TZ_OFFSET_MIN * 60;
   if (!epochValid(t)) return false;
   struct timeval tv{t, 0};
   settimeofday(&tv, nullptr);
@@ -184,7 +184,7 @@ void ClockManager::printStatus(Print& out) const {
   char hm[12], date[40];
   tl::formatHM12AmPm(hm, sizeof hm, t.hour, t.minute);
   tl::formatDateLong(date, sizeof date, t.wday, t.year, t.month, t.day);
-  out.printf("Time   : %s :%02d  %s  (IST, valid=%d)\n", hm, t.second, date, t.valid);
+  out.printf("Time   : %s :%02d  %s  (local, valid=%d)\n", hm, t.second, date, t.valid);
   out.printf("Source : %s, synced since boot=%d, syncing=%d\n", sourceName(), everSynced(), syncing_);
   if (lastSync_) {
     struct tm s;

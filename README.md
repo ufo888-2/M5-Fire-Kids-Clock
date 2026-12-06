@@ -35,7 +35,7 @@ All pictures are real screenshots taken from the device over USB (`tools/kc.py s
 ## Features
 
 - **Clock** - big rounded bubble digits, **always 12-hour with AM/PM**, weekday and date
-  (`Tuesday, 17 Nov 2026`), India time (Asia/Kolkata, UTC+05:30).
+  (`Tuesday, 17 Nov 2026`), local time from NTP (UTC+08:00 by default, set in `Config.h`).
 - **Cartoon friends** - Sunny the sun (morning), Bun-Bun the bunny (afternoon), Miko the
   kitty (evening), Luna the sleepy moon (night). They blink, bounce, cheer and snore.
 - **10 alarms** - once / every day / school days / weekends / pick days, per-alarm melody and
@@ -121,7 +121,7 @@ No extra parts needed. Pin map and notes: [docs/HARDWARE.md](docs/HARDWARE.md).
 M5_Fire_Kids_Clock/            Arduino sketch folder (.ino + src/)
   src/app        main loop, night mode, serial console
   src/core       pure logic: 12-hour formatting, calendar, alarm rules (host-tested)
-  src/clock      NTP / IST / manual time, optional external RTC
+  src/clock      NTP / local time / manual time, optional external RTC
   src/alarm      offline alarm engine        src/routine   jobs, stars, reminders
   src/audio      melodies, microSD WAV       src/led       SK6812 effects
   src/wifi       Wi-Fi + parent web page     src/weather   Open-Meteo task

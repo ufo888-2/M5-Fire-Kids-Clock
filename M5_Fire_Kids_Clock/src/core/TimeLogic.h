@@ -8,8 +8,9 @@
 
 namespace tl {
 
-// India Standard Time is a fixed UTC+05:30 offset with no daylight saving.
-constexpr int IST_OFFSET_MIN = 330;
+// Fixed-offset local-time helpers. The offset (minutes east of UTC) is supplied
+// by the caller; the firmware uses KC_TZ_OFFSET_MIN from config/Config.h so the
+// engine and the displayed clock always share one time zone.
 
 // ---- 12 / 24 hour conversion ------------------------------------------------
 // 0 -> 12 AM, 1..11 -> AM, 12 -> 12 PM, 13..23 -> 1..11 PM
@@ -56,7 +57,7 @@ struct LocalParts {
   int hour;           // 0..23
   int minute;         // 0..59
 };
-// epochMinute = UNIX seconds / 60 (floor). offsetMin = +330 for IST.
+// epochMinute = UNIX seconds / 60 (floor). offsetMin = minutes east of UTC.
 LocalParts localFromEpochMinute(int64_t epochMinute, int offsetMin);
 
 // Routine "day" that starts at resetHour (e.g. 3 -> the day changes at 3:00 AM).
