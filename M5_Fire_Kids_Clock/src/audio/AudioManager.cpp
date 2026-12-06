@@ -50,8 +50,17 @@ static bool queueNote(int ch, uint16_t hz, uint32_t ms) {
   return M5.Speaker.tone(hz, ms, ch, false, kSoftWave, sizeof kSoftWave, false);
 }
 
+// The Fire's 1 W amp is fed from DAC1 (GPIO25). When I2S stops, M5Unified
+// releases the pin; the amp input can then float and pick up hiss / a DC pop.
+// Parking the DAC at 0 keeps the speaker silent. Playback re-enables the DAC
+// through I2S, so this only runs when nothing is playing.
+void AudioManager::muteDac() {
+  dacWrite(pins::SPEAKER, 0);
+}
+
 void AudioManager::begin() {
   M5.Speaker.begin();
+  muteDac();
   applyVolume();
   M5.Speaker.setChannelVolume(CH_FX, 200);
   sdOk_ = SD.begin(pins::SD_CS, SPI, 20000000);
@@ -174,6 +183,10 @@ void AudioManager::loop() {
     if (wavLoop_) M5.Speaker.playWav(wav_, wavLen_, 1, CH_MAIN, true);
     else { freeWav(); mode_ = Mode::Idle; }
   }
+  // Park the DAC when the last channel finishes (melody, WAV or effect).
+  const bool playing = M5.Speaker.isPlaying();
+  if (wasPlaying_ && !playing) muteDac();
+  wasPlaying_ = playing;
   // Gentle fade-in for alarms: 25 % -> 100 % over KC_ALARM_RAMP_MS.
   if (alarm_) {
     uint8_t v = 255;
@@ -248,5 +261,7 @@ void AudioManager::stop() {
   fx_ = nullptr;
   mode_ = Mode::Idle;
   alarm_ = false;
+  wasPlaying_ = false;
+  muteDac();
   applyVolume();
 }

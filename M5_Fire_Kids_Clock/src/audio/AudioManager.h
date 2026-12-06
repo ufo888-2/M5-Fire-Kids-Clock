@@ -34,6 +34,7 @@ class AudioManager {
   void freeWav();
   void playMelody(const melodies::Note* notes, uint16_t count, bool loop, int channel);
   void feed();
+  void muteDac();
 
   Mode mode_ = Mode::Idle;
   const melodies::Note* notes_ = nullptr;
@@ -48,6 +49,7 @@ class AudioManager {
   // Effect sequencer on channel 1
   const melodies::Note* fx_ = nullptr;
   uint16_t fxCount_ = 0, fxPos_ = 0;
+  bool wasPlaying_ = false;   // detect the playing -> idle transition to park the DAC
 };
 
 extern AudioManager Audio;

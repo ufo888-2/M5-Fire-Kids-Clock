@@ -9,6 +9,12 @@
   task done, reward, notify), so a click never cuts an alarm off.
 - A soft 16-sample waveform replaces the default square wave for a rounder sound.
 - `stop()` silences everything immediately (used by Snooze / Stop).
+- **Idle DAC parking:** the Fire's speaker amp is driven from DAC1 (GPIO25). When
+  I2S stops, M5Unified releases the pin and the amp input can float, causing a faint
+  hiss or a pop. `AudioManager::muteDac()` calls `dacWrite(25, 0)` once after
+  `M5.Speaker.begin()` and again whenever playback goes from playing to idle (melody
+  finished, WAV finished, or `stop()`). Playback re-enables the DAC via I2S
+  automatically, so this costs nothing while a sound is playing.
 
 ## Built-in sounds
 
