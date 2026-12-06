@@ -158,6 +158,12 @@ test/            host unit tests             tools/        serial console + scre
 python tools/kc.py COM16 shot screen.png
 ```
 
+## Load the bin to M5Stack Fire (https://adafruit.github.io/Adafruit_WebSerial_ESPTool/)
+File	Standard Offset	Purpose
+bootloader.bin	0x1000	Second-stage ESP32 bootloader
+partitions.bin	0x8000	Flash partition table
+firmware.bin	0x10000	Main application firmware
+
 ## Privacy
 
 Wi-Fi passwords and the child's name are stored only in the clock's own flash. Nothing is
