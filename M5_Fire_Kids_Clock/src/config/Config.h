@@ -10,7 +10,7 @@
 // ---- Time --------------------------------------------------------------------
 // POSIX TZ for India: IST, UTC+05:30, no daylight saving.
 // (POSIX sign is inverted: "IST-5:30" means local = UTC + 5:30.)
-#define KC_TZ_POSIX     "IST-5:30"
+#define KC_TZ_POSIX     "IST-8:00"
 #define KC_NTP_PRIMARY  "pool.ntp.org"
 #define KC_NTP_SECOND   "time.google.com"
 // Periodic SNTP re-sync while Wi-Fi is up.
